@@ -511,7 +511,7 @@ function Work() {
       tags: ['Healthcare Technology', 'Emergency Care', 'Multimodal Sensing', 'Embedded Systems', 'Human-Centric Design'],
       figures: [
         { src: '/img/mv-founders.jpg', alt: 'MEDIVUE co-founders: Elina Sakina Haider, Prima Wijayakusuma and Angeline Mary Marchella, all of Beijing Institute of Technology', cap: 'Co-founders · MEDIVUE' },
-        { src: '/img/mv-resq-build.jpg', alt: 'ResQ V1.1 as built: ESP32 and IMU board in the rear housing next to the printed front housing', cap: 'ResQ V1.1 · as built' },
+        { src: '/img/mv-resq-phone.jpg', alt: 'ResQ sensor module attached to the back of a smartphone, product render with MEDIVUE watermark', cap: 'ResQ on phone · product render' },
         { src: '/img/mv-resq-exploded.jpg', alt: 'ResQ V1.1 exploded view showing housing, sensor boards, controller, and battery', cap: 'Exploded view · CAD render' },
       ],
       link: { label: 'Visit MEDIVUE', href: 'https://www.medivue.tech/' },
