@@ -569,7 +569,7 @@ function Work() {
       recognition: 'Grant & Most Potential Award — Venture Builders, Startup Alliance China 2026',
       figures: [
         { src: '/img/nova-paper.jpg', alt: 'First page of the paper Multimodal Deep Learning Architecture for Fall Detection Using Kinematics and Heart Rate Sensors', cap: 'Research paper · IEEE BCWSP 2026', contain: true },
-        { src: '/img/nova-vest-concept.jpg', alt: 'NOVA original wearable concept: sensing vest and heart-rate watch', cap: 'Original wearable concept · concept render' },
+        { src: '/img/nova-architecture.jpg', alt: 'NOVA prototype system architecture: smart vest module, smart watch module, and cloud and mobile app connection', cap: 'Original wearable concept · system architecture', contain: true },
         { src: '/img/nova-app-screens.jpg', alt: 'NOVA mobile app screens: alerts, dashboard with smart watch and vest connection status, profile, and fall risk forecast', cap: 'Mobile app · dashboard, alerts, fall risk forecast', contain: true },
       ],
       stackFigures: true,
