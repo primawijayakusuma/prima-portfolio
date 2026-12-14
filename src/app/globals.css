@@ -9,9 +9,9 @@
 
 @theme {
   /* Surfaces */
-  --color-void: #ffffff;
-  --color-panel: #f6f7f9;
-  --color-panel-2: #eceff4;
+  --color-void: #eef1f6;
+  --color-panel: #e9edf3;
+  --color-panel-2: #e2e7ef;
   --color-line: rgba(11, 18, 32, 0.10);
   --color-line-strong: rgba(11, 18, 32, 0.20);
 
@@ -20,7 +20,7 @@
   --color-tint-2: rgba(11, 18, 32, 0.045);
   --color-card: var(--color-tint);
   /* Raised surface for text-bearing cards (white in light, lifted navy in dark) */
-  --color-surface: #ffffff;
+  --color-surface: #f5f7fa;
 
   /* Text — "bright" is the strongest text colour, "void" its inverse */
   --color-bright: #0b1220;
@@ -34,7 +34,7 @@
   --color-cyan: #0d8fa5;
 
   /* Fonts */
-  --font-display: var(--font-space-grotesk), Inter, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), Inter, system-ui, sans-serif;
   --font-sans: var(--font-inter), system-ui, sans-serif;
 }
 
@@ -50,18 +50,22 @@
   --rule-c: rgba(11, 18, 32, 0.07);
   --shadow-card: rgba(11, 18, 32, 0.06);
   --shadow-card-2: rgba(11, 18, 32, 0.07);
+  /* Soft neumorphic accents: a light key from the top left, a soft shade bottom right */
+  --neu-hi: rgba(255, 255, 255, 0.95);
+  --neu-lo: rgba(146, 160, 184, 0.40);
+  --neu-edge: rgba(255, 255, 255, 0.75);
   --sel: rgba(26, 99, 224, 0.18);
-  --scroll-track: #eceff4;
+  --scroll-track: #e2e7ef;
   --scroll-thumb: #c3cad6;
 }
 
 html[data-theme="dark"] {
   color-scheme: dark;
 
-  --color-void: #070b14;
-  --color-panel: #0b111d;
-  --color-panel-2: #121a2b;
-  --color-surface: #0f1726;
+  --color-void: #0c1220;
+  --color-panel: #0e1524;
+  --color-panel-2: #151e31;
+  --color-surface: #121b2c;
   --color-line: rgba(255, 255, 255, 0.10);
   --color-line-strong: rgba(255, 255, 255, 0.22);
   --color-tint: rgba(255, 255, 255, 0.03);
@@ -83,6 +87,9 @@ html[data-theme="dark"] {
   --rule-c: rgba(255, 255, 255, 0.07);
   --shadow-card: rgba(0, 0, 0, 0.40);
   --shadow-card-2: rgba(0, 0, 0, 0.45);
+  --neu-hi: rgba(255, 255, 255, 0.045);
+  --neu-lo: rgba(0, 0, 0, 0.55);
+  --neu-edge: rgba(255, 255, 255, 0.07);
   --sel: rgba(106, 165, 255, 0.30);
   --scroll-track: #0b111d;
   --scroll-thumb: #2a3550;
@@ -215,24 +222,31 @@ body {
   background: linear-gradient(to right, var(--rule-a), var(--rule-b) 22%, var(--rule-c));
 }
 
+/* ── soft neumorphic surfaces ──
+   Raised: a light rim and a pair of soft shadows lift the surface off the page.
+   Inset: the same pair turned inward, for small pressed elements like tags. */
+.neu,
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--neu-edge);
+  box-shadow: 6px 6px 16px var(--neu-lo), -6px -6px 16px var(--neu-hi);
+}
+.neu-inset {
+  box-shadow: inset 2px 2px 5px var(--neu-lo), inset -2px -2px 5px var(--neu-hi);
+}
+
 /* ── card ── */
 .card {
-  background: var(--color-card);
-  border: 1px solid var(--color-line);
   transition: border-color 0.35s ease, background 0.35s ease,
               transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
 }
 .card:hover {
-  border-color: var(--color-line-strong);
-  background: var(--color-tint-2);
-  box-shadow: 0 10px 30px var(--shadow-card);
+  box-shadow: 10px 10px 26px var(--neu-lo), -10px -10px 26px var(--neu-hi);
 }
 .card-lift:hover { transform: translateY(-2px); }
 
-/* Pure-white variant, for the products section where images sit flush on the
-   page and any grey wash would read as a frame around them. */
+/* Product-card variant: same surface, kept as a hook for the image layout. */
 .card.plain { background: var(--color-surface); }
-.card.plain:hover { background: var(--color-surface); box-shadow: 0 10px 30px var(--shadow-card-2); }
 
 /* ── focus visibility ── */
 a:focus-visible,
@@ -247,3 +261,8 @@ button:focus-visible {
 ::-webkit-scrollbar-track { background: var(--scroll-track); }
 ::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--color-accent); }
+
+/* ── headings ──
+   Plus Jakarta Sans is wider than the old grotesk, so the tight negative
+   tracking set on headings is eased back to keep word gaps clear. */
+h1.font-display, h2.font-display, h3.font-display { letter-spacing: -0.015em !important; }

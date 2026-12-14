@@ -64,7 +64,7 @@ function SectionHeader({
 
 function Tag({ children }: { children: React.ReactNode }) {
   return (
-    <span className="text-[11px] font-medium text-body border border-line rounded-full px-2.5 py-1 whitespace-nowrap">
+    <span className="neu-inset text-[11px] font-medium text-body rounded-full px-2.5 py-1 whitespace-nowrap">
       {children}
     </span>
   );
@@ -619,7 +619,7 @@ function Work() {
         />
 
         {/* ── FLAGSHIP: TERRAGROW ── */}
-        <div id="terragrow" className="mb-6 rounded-3xl border border-line-strong bg-surface overflow-hidden">
+        <div id="terragrow" className="neu mb-6 rounded-3xl overflow-hidden">
           <div className="p-7 md:p-10 lg:p-12">
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-void bg-accent rounded-full px-2.5 py-1">Flagship</span>
@@ -673,7 +673,7 @@ function Work() {
             </div>
 
             {/* journey */}
-            <div className="rounded-2xl border border-line bg-surface p-7 md:p-8 mb-6">
+            <div className="neu rounded-2xl p-7 md:p-8 mb-6">
               <Eyebrow>Research to product</Eyebrow>
               <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7 mt-7">
                 {journey.map(([stage, desc], i) => (
@@ -728,7 +728,7 @@ function Work() {
             </div>
 
             {/* poster + recognition */}
-            <div className="rounded-2xl border border-line bg-surface p-7 md:p-9">
+            <div className="neu rounded-2xl p-7 md:p-9">
               <div>
                 <Eyebrow>International Recognition</Eyebrow>
                 <ul className="mt-5 space-y-2.5">
@@ -1445,7 +1445,7 @@ function Booking() {
               </p>
             </div>
           ) : state === 'fallback' ? (
-            <div className="rounded-2xl border border-line bg-surface p-7 md:p-9">
+            <div className="neu rounded-2xl p-7 md:p-9">
               <h3 className="font-display text-lg font-bold text-bright mb-3">One more step</h3>
               <p className="text-[0.92rem] leading-relaxed text-body mb-7">
                 Nothing has been sent yet. Either open it in your mail app, or copy the message below and send it however you prefer — both reach the same inbox.
@@ -1477,7 +1477,7 @@ function Booking() {
               </div>
             </div>
           ) : (
-            <form onSubmit={submit} className="relative rounded-2xl border border-line bg-surface p-7 md:p-9 shadow-[0_10px_40px_var(--shadow-card)]">
+            <form onSubmit={submit} className="neu relative rounded-2xl p-7 md:p-9">
               <div className="grid sm:grid-cols-2 gap-5 mb-5">
                 <div>
                   <label htmlFor="b-name" className={label}>Full Name *</label>
