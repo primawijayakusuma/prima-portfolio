@@ -570,10 +570,10 @@ function Work() {
       figures: [
         { src: '/img/nova-paper.jpg', alt: 'First page of the paper Multimodal Deep Learning Architecture for Fall Detection Using Kinematics and Heart Rate Sensors', cap: 'Research paper · IEEE BCWSP 2026', contain: true },
         { src: '/img/nova-vest-concept.jpg', alt: 'NOVA original wearable concept: sensing vest and heart-rate watch', cap: 'Original wearable concept · concept render' },
-        { src: '/img/nova-app-ui.jpg', alt: 'NOVA mobile app screens: dashboard, alerts, and profile', cap: 'Software interface · UI design', contain: true },
+        { src: '/img/nova-app-screens.jpg', alt: 'NOVA mobile app screens: alerts, dashboard with smart watch and vest connection status, profile, and fall risk forecast', cap: 'Mobile app · dashboard, alerts, fall risk forecast', contain: true },
       ],
       stackFigures: true,
-      note: 'The vest, watch, and app images are concept renders and UI designs, not photographs of a built unit.',
+      note: 'The vest and watch images are concept renders, not photographs of a built unit.',
     },
     {
       name: 'SEHATIN', role: 'Project Manager', kind: 'Wearable healthcare · Health census · 2024',
