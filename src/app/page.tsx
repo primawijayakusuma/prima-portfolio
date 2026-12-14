@@ -161,7 +161,7 @@ function Nav() {
   const links = [
     { label: 'About', href: '#about' },
     { label: 'Experience', href: '#experience' },
-    { label: 'Work', href: '#work' },
+    { label: 'Projects', href: '#work' },
     { label: 'Research', href: '#research' },
     { label: 'Recognition', href: '#recognition' },
   ];
@@ -495,7 +495,7 @@ function Experience() {
   );
 }
 
-// ─── 02 WORK — PRODUCTS & SYSTEMS (ONE SECTION) ───────────────────────────────
+// ─── 02 SELECTED RESEARCH & INNOVATION PROJECTS ───────────────────────────────
 
 type Product = {
   name: string;
@@ -534,38 +534,61 @@ function Work() {
 
   const rest: Product[] = [
     {
-      name: 'NOVA', role: 'Founder & Hardware Developer', kind: 'Human Risk Intelligence · AI · Digital health',
-      tagline: 'Turning fragmented human data into coordinated action.',
-      body: [
-        'NOVA Intelligence connects continuous human data with caregivers, families, care organizations, and risk partners — turning changing risk into coordinated action.',
-        'The platform reads multimodal signals against each individual’s own baseline, classifies state as Normal, Elevated Risk, or Critical Event, and routes what matters to whoever must respond. It is device-agnostic by design, built on the wearables, phones, and systems an organization already has.',
-      ],
-      bullets: ['Multimodal data fusion', 'Personalized baselines', 'Temporal risk modeling', 'Event intelligence', 'Edge + cloud architecture', 'API-first integration'],
-      tags: ['Human Risk Intelligence', 'AI', 'Digital Health', 'Connected Devices', 'Human-Centered Technology'],
-      recognition: 'Grant & Most Potential Award — Venture Builders, Startup Alliance China 2026',
-      figures: [
-        { src: '/img/nova-ecosystem.jpg', alt: 'NOVA product flow from monitored individual to caregiver and family', cap: 'Signals in, coordinated action out' },
-        { src: '/img/nova-app.jpg', alt: 'NOVA caregiver application', cap: 'Caregiver interface', contain: true },
-        { src: '/img/nova-multimodal.jpg', alt: 'NOVA multimodal data sources', cap: 'Device-agnostic sensing' },
-      ],
-      link: { label: 'Visit NOVA', href: 'https://nova-body-vital-assistant.vercel.app' },
-    },
-    {
-      name: 'Medivue', role: 'Hardware Development & Innovation Lead', kind: 'MedTech · Emergency care · Connected sensing',
+      name: 'MEDIVUE', role: 'Co-Founder & CTO', kind: 'Healthcare technology · Human-centric innovation',
       tagline: 'Built for the moments between first contact and definitive care.',
       body: [
-        'Medivue is developing a connected rapid assessment system designed to preserve critical physiological context as a patient moves from the scene of an emergency toward definitive hospital care.',
-        'The concept explores how rapid physiological assessment, connected sensing, intelligent interpretation, and information continuity can help bridge the gap between first responders, ambulances, and receiving hospitals.',
+        'MEDIVUE is an early-stage, human-centric healthcare technology venture founded by three co-founders across business, hardware, and software. Its flagship product, ResQ, is a compact, connected multimodal first-assessment device for trained emergency responders, designed so that critical physiological context travels with the patient from the scene to the hospital.',
+        'As Co-Founder & CTO, I lead the hardware and system architecture. ResQ V1.1 is a functional prototype built from off-the-shelf modules, with six sensing modalities, an ESP32 controller, and Bluetooth LE streaming to the MEDIVUE app. Bench tests have shown clean ECG beats with wet-gel electrodes, PPG waveforms, and a full 60-second session on an Android phone. This is engineering evidence, not clinical validation.',
       ],
-      tags: ['MedTech', 'Emergency Care', 'Connected Health', 'Physiological Sensing', 'Product Innovation'],
+      bullets: [
+        'ResQ V1.1 prototype · 102 × 64 × 27.5 mm',
+        'ECG · PPG · temperature · motion · acoustic · contact pressure',
+        'ESP32 + Bluetooth LE to the MEDIVUE app',
+        'Next: integrated MVP at a 15 mm design target',
+        'Planned path: EVT → DVT → PVT',
+        'Triage support, not a diagnosis',
+      ],
+      tags: ['Healthcare Technology', 'Emergency Care', 'Multimodal Sensing', 'Embedded Systems', 'Human-Centric Design'],
       figures: [
-        { src: '/img/mv-logo.png', alt: 'Medivue logo', cap: 'Medivue', contain: true },
-        { src: '/img/mv-team.webp', alt: 'The Medivue founding team: Elina Sakina Haider, Prima Wijayakusuma, and Angeline Mary Marchella', cap: 'Founding team', contain: true },
-        { src: '/img/mv-stage.webp', alt: 'Medivue current stage: pre-seed funding, open to investment, patenting in progress', cap: 'Pre-seed · Open to investment', contain: true },
+        { src: '/img/mv-resq-render.jpg', alt: 'ResQ V1.1 first-assessment device, CAD render of the skin face with ECG electrodes and sensors', cap: 'ResQ V1.1 · CAD render' },
+        { src: '/img/mv-resq-build.jpg', alt: 'ResQ V1.1 as built: ESP32 and IMU board in the rear housing next to the printed front housing', cap: 'ResQ V1.1 · as built' },
+        { src: '/img/mv-resq-exploded.jpg', alt: 'ResQ V1.1 exploded view showing housing, sensor boards, controller, and battery', cap: 'Exploded view · CAD render' },
+      ],
+      link: { label: 'Visit MEDIVUE', href: 'https://www.medivue.tech/' },
+    },
+    {
+      name: 'NOVA', role: 'Founder & Hardware Developer', kind: 'Multimodal wearable sensing · Research traction',
+      tagline: 'Intelligent multimodal wearable sensing, and a future product direction within MEDIVUE.',
+      body: [
+        'NOVA began as a vest-based wearable concept: a vest IMU node and a watch measuring heart rate and SpO₂, streaming over Bluetooth LE to a gateway and mobile app that classify a person’s state as Normal, At risk, or Fall.',
+        'The research behind it, “Multimodal Deep Learning Architecture for Fall Detection Using Kinematics and Heart Rate Sensors”, was presented at IEEE BCWSP 2026. It compares ten deep learning architectures on three public datasets and shows that adding sensor modalities does not consistently improve fall detection.',
+        'NOVA is now evolving beyond a single wearable form factor toward integrated multimodal sensing, as research traction and a future product direction within MEDIVUE.',
+      ],
+      bullets: ['Vest IMU node + watch HR/SpO₂ node', 'Gateway and mobile app over BLE', 'Ten architectures, three public datasets', 'Third author · IEEE BCWSP 2026'],
+      tags: ['Wearable Sensing', 'Multimodal Data', 'Fall Detection', 'Deep Learning', 'Digital Health'],
+      recognition: 'Grant & Most Potential Award — Venture Builders, Startup Alliance China 2026',
+      figures: [
+        { src: '/img/nova-paper.jpg', alt: 'First page of the paper Multimodal Deep Learning Architecture for Fall Detection Using Kinematics and Heart Rate Sensors', cap: 'Research paper · IEEE BCWSP 2026', contain: true },
+        { src: '/img/nova-vest-concept.jpg', alt: 'NOVA original wearable concept: sensing vest and heart-rate watch', cap: 'Original wearable concept · concept render' },
+        { src: '/img/nova-app-ui.jpg', alt: 'NOVA mobile app screens: dashboard, alerts, and profile', cap: 'Software interface · UI design', contain: true },
       ],
       stackFigures: true,
-      investment: 'Medivue is at pre-seed stage and open for investment to fund development — prototyping, validation, and the path toward deployment. Open to pre-seed investors and strategic partners who share the ambition of improving continuity between first assessment and the care that follows. The team is currently applying to Startup SG Tech in Singapore, in collaboration with a Singapore-based investor.',
-      link: { label: 'Visit Medivue', href: 'https://www.medivue.tech/' },
+      note: 'The vest, watch, and app images are concept renders and UI designs, not photographs of a built unit.',
+    },
+    {
+      name: 'SEHATIN', role: 'Project Manager', kind: 'Wearable healthcare · Health census · 2024',
+      tagline: 'A wrist-worn device designed to make health censuses faster and more accessible.',
+      body: [
+        'SEHATIN is a 2024 wearable healthcare innovation designed to facilitate health censuses. The wrist-worn device houses a temperature sensor and a heart-rate and oxygen-saturation sensor in a compact enclosure, paired with a companion mobile app.',
+        'Through Indonesia’s official Most Outstanding Student programme, the concept received government recognition and innovation funding support. It was my first healthcare hardware project, and it shaped my interest in human-centric healthcare technology that later led to NOVA and MEDIVUE.',
+      ],
+      bullets: ['Body temperature sensing', 'Heart rate and SpO₂ sensing', 'Wrist-worn enclosure · 58 × 44.7 × 22 mm', 'Companion mobile app'],
+      tags: ['Wearable Health', 'Health Census', 'IoT', 'SDG 3', 'SDG 9'],
+      recognition: '3rd Best — The Most Outstanding Student, LLDIKTI Region III 2024',
+      figures: [
+        { src: '/img/sehatin-wearable.png', alt: 'SEHATIN wearable device worn on the wrist', cap: 'Wearable device', contain: true },
+        { src: '/img/sehatin-exploded.png', alt: 'SEHATIN exploded view: lid, temperature sensor, heart-rate and oxygen-saturation sensor, battery, PCB, and strap', cap: 'Exploded view', contain: true },
+      ],
     },
     {
       name: 'ReadCharge', kind: 'Solar literacy · Community technology',
@@ -580,18 +603,6 @@ function Work() {
       ],
       note: 'Developed under a research grant from the Ministry of Education and Research Indonesia, with results published in Jurnal Abdi Masyarakat.',
     },
-    {
-      name: 'MBERR', kind: 'Research centre · Energy harvesting',
-      tagline: 'A research hub for harvesting energy.',
-      body: [
-        'Mercu Buana Energy Harvesting Center — a research hub focused on renewable sources including solar, wind, and thermal energy, and on converting them into efficient power systems. It supports work on energy storage and smart grids toward SDG 7 and SDG 9.',
-      ],
-      figures: [
-        { src: '/img/mberr-diagram.jpg', alt: 'MBERR applications diagram across a city', cap: 'Applications' },
-        { src: '/img/mberr-infographic.jpg', alt: 'MBERR facilities: energy storage, smart area, co-working space, solar panel, and bio energy', cap: 'Facilities', contain: true },
-      ],
-      note: 'Prepared for a grant competition on energy-efficient buildings.',
-    },
   ];
 
   return (
@@ -602,9 +613,9 @@ function Work() {
       <div className="relative max-w-[1200px] mx-auto px-6">
         <SectionHeader
           num="04"
-          eyebrow="Products &amp; Systems"
-          title="What I&rsquo;ve built."
-          sub="One flagship engineering case study, two ventures under development, and the systems that came before them."
+          eyebrow="Projects"
+          title="Selected Research &amp; Innovation Projects"
+          sub="From open-source agricultural hardware to human-centric healthcare technology: five projects, each grounded in built prototypes, research, or published work."
         />
 
         {/* ── FLAGSHIP: TERRAGROW ── */}
@@ -623,7 +634,7 @@ function Work() {
               From an engineering prototype to an award-winning and peer-reviewed open-source precision agriculture platform.
             </p>
             <p className="font-mono text-[11px] md:text-xs tracking-wide text-dim mb-10">
-              IoT · Embedded Systems · Fuzzy Control · Precision Agriculture · Open-Source Hardware
+              Open-Source Hardware · Agricultural IoT · Experimental Research · Scientific Publication
             </p>
 
             <div className="grid lg:grid-cols-[0.95fr_1.05fr] gap-10 lg:gap-14 items-start mb-12">
@@ -837,10 +848,10 @@ function ProductCard({ product: p, delay }: { product: Product; delay: number })
 
           {/* figures */}
           {figures.length > 0 && (
-          <div className={`grid gap-px bg-line border-t lg:border-t-0 lg:border-l border-line ${wide ? 'grid-cols-2' : 'grid-cols-1'}`}>
+          <div className={`grid gap-px bg-line border-t lg:border-t-0 lg:border-l border-line ${wide ? 'grid-cols-2 lg:grid-rows-[auto_1fr]' : 'grid-cols-1'}`}>
             {figures.map((f, idx) => (
               <figure key={f.src}
-                className={`relative bg-white ${wide && idx === 0 ? 'col-span-2 aspect-[16/9]' : wide ? 'aspect-square' : 'aspect-[16/10]'}`}>
+                className={`relative bg-white ${wide && idx === 0 ? 'col-span-2 aspect-[16/9]' : wide ? 'aspect-square lg:aspect-auto lg:min-h-[260px]' : 'aspect-[16/10]'}`}>
                 <Image src={f.src} alt={f.alt} fill
                   sizes="(max-width: 1024px) 100vw, 600px"
                   className={f.contain ? 'object-contain p-4' : 'object-cover'} />
