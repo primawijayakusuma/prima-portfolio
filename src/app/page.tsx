@@ -1,7 +1,9 @@
 'use client';
 
-import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
+import ThemeToggle from '@/components/ThemeToggle';
 
 // ─── HOOK ─────────────────────────────────────────────────────────────────────
 
@@ -79,48 +81,6 @@ const ArrowUpRight = ({ cls = 'w-3.5 h-3.5' }: { cls?: string }) => (
 // ─── THEME TOGGLE ─────────────────────────────────────────────────────────────
 
 // The <html data-theme> attribute (set before paint in layout.tsx) is the source of truth.
-function subscribeTheme(cb: () => void) {
-  const obs = new MutationObserver(cb);
-  obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
-  return () => obs.disconnect();
-}
-
-function ThemeToggle() {
-  const theme = useSyncExternalStore<'light' | 'dark' | null>(
-    subscribeTheme,
-    () => (document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light'),
-    () => null,
-  );
-
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark';
-    const root = document.documentElement;
-    root.classList.add('theme-fade');
-    root.dataset.theme = next;
-    window.setTimeout(() => root.classList.remove('theme-fade'), 400);
-    try { localStorage.setItem('theme', next); } catch { /* storage unavailable */ }
-  };
-
-  const dark = theme === 'dark';
-  return (
-    <button type="button" onClick={toggle}
-      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
-      title={dark ? 'Light theme' : 'Dark theme'}
-      className="inline-flex items-center justify-center w-9 h-9 rounded-full border border-line text-bright hover:bg-tint-2 transition-colors">
-      {theme === null ? <span className="w-4 h-4" /> : dark ? (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden>
-          <circle cx="12" cy="12" r="4" />
-          <path strokeLinecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" />
-        </svg>
-      ) : (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8} aria-hidden>
-          <path strokeLinecap="round" strokeLinejoin="round" d="M20.5 14.2A8.5 8.5 0 019.8 3.5 8.5 8.5 0 1020.5 14.2z" />
-        </svg>
-      )}
-    </button>
-  );
-}
-
 // ─── COUNT-UP ─────────────────────────────────────────────────────────────────
 
 function CountUp({ to }: { to: number }) {
@@ -510,7 +470,7 @@ type Product = {
   meta?: string[];
   note?: string;
   investment?: string;
-  link?: { label: string; href: string };
+  link?: { label: string; href: string; internal?: boolean };
   recognition?: string;
 };
 
@@ -560,20 +520,18 @@ function Work() {
       name: 'NOVA', role: 'Founder & Hardware Developer', kind: 'Multimodal wearable sensing · Research traction',
       tagline: 'Intelligent multimodal wearable sensing, and a future product direction within MEDIVUE.',
       body: [
-        'NOVA began as a vest-based wearable concept: a vest IMU node and a watch measuring heart rate and SpO₂, streaming over Bluetooth LE to a gateway and mobile app that classify a person’s state as Normal, At risk, or Fall.',
-        'The research behind it, “Multimodal Deep Learning Architecture for Fall Detection Using Kinematics and Heart Rate Sensors”, was presented at IEEE BCWSP 2026. It compares ten deep learning architectures on three public datasets and shows that adding sensor modalities does not consistently improve fall detection.',
-        'NOVA is now evolving beyond a single wearable form factor toward integrated multimodal sensing, as research traction and a future product direction within MEDIVUE.',
+        'NOVA began as a vest-based wearable concept, a vest motion module and a smartwatch measuring heart rate and SpO₂, and is evolving towards a more flexible architecture that combines existing sensing technologies with complementary sensors and intelligent data processing.',
+        'Its research foundation, “Multimodal Deep Learning Architecture for Fall Detection using Kinematics and Heart Rate Sensors” (IEEE BCWSP 2026, third author), compares ten deep learning architectures on three public datasets and finds that more sensors or larger models do not consistently improve fall detection.',
       ],
-      bullets: ['Vest IMU node + watch HR/SpO₂ node', 'Gateway and mobile app over BLE', 'Ten architectures, three public datasets', 'Third author · IEEE BCWSP 2026'],
+      bullets: ['10 architectures · 3 public datasets', 'Subject-wise 5-fold cross-validation', '6-axis beat 9-axis sensing on UMAFall', 'CNN: < 1 MB, lowest CPU latency'],
       tags: ['Wearable Sensing', 'Multimodal Data', 'Fall Detection', 'Deep Learning', 'Digital Health'],
       recognition: 'Grant & Most Potential Award — Venture Builders, Startup Alliance China 2026',
       figures: [
-        { src: '/img/nova-paper.jpg', alt: 'First page of the paper Multimodal Deep Learning Architecture for Fall Detection Using Kinematics and Heart Rate Sensors', cap: 'Research paper · IEEE BCWSP 2026', contain: true },
-        { src: '/img/nova-architecture.jpg', alt: 'NOVA prototype system architecture: smart vest module, smart watch module, and cloud and mobile app connection', cap: 'Original wearable concept · system architecture', contain: true },
-        { src: '/img/nova-app-screens.jpg', alt: 'NOVA mobile app screens: alerts, dashboard with smart watch and vest connection status, profile, and fall risk forecast', cap: 'Mobile app · dashboard, alerts, fall risk forecast', contain: true },
+        { src: '/img/nova-architecture.jpg', alt: 'Original NOVA wearable concept: smart vest module, smartwatch module, and connection to the mobile app', cap: 'Original vest concept · historical, not the current design', contain: true },
+        { src: '/img/nova-app-screens.jpg', alt: 'NOVA mobile app screens: alerts, dashboard with smartwatch and vest connection status, profile, and fall risk forecast', cap: 'Software & monitoring interface', contain: true },
       ],
       stackFigures: true,
-      note: 'The vest and watch images are concept renders, not photographs of a built unit.',
+      link: { label: 'Read the NOVA case study', href: '/projects/nova', internal: true },
     },
     {
       name: 'SEHATIN', role: 'Project Manager', kind: 'Wearable healthcare · Health census · 2024',
@@ -784,7 +742,7 @@ function ProductCard({ product: p, delay }: { product: Product; delay: number })
   const wide = !p.stackFigures && figures.length >= 3;
   return (
     <Reveal delay={delay}>
-      <article className="card plain rounded-2xl overflow-hidden">
+      <article id={p.name.toLowerCase()} className="card plain rounded-2xl overflow-hidden scroll-mt-20">
         <div className={`grid ${figures.length ? 'lg:grid-cols-[1fr_1fr]' : ''}`}>
           {/* text */}
           <div className={`p-7 md:p-9 ${figures.length ? '' : 'max-w-3xl'}`}>
@@ -838,20 +796,28 @@ function ProductCard({ product: p, delay }: { product: Product; delay: number })
             {p.note && <p className="text-[11.5px] leading-relaxed text-faint mb-6">{p.note}</p>}
 
             {p.link && (
+              p.link.internal ? (
+                <Link href={p.link.href}
+                  className="group inline-flex items-center gap-2 bg-bright text-void text-sm font-semibold px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity">
+                  {p.link.label}
+                  <span className="group-hover:translate-x-0.5 transition-transform" aria-hidden>→</span>
+                </Link>
+              ) : (
               <a href={p.link.href} target="_blank" rel="noopener noreferrer"
                 className="group inline-flex items-center gap-2 text-sm font-semibold text-bright hover:text-accent transition-colors">
                 {p.link.label}
                 <span className="group-hover:translate-x-0.5 transition-transform"><ArrowUpRight /></span>
               </a>
+              )
             )}
           </div>
 
           {/* figures */}
           {figures.length > 0 && (
-          <div className={`grid gap-px bg-line border-t lg:border-t-0 lg:border-l border-line ${wide ? 'grid-cols-2 lg:grid-rows-[auto_1fr]' : 'grid-cols-1'}`}>
+          <div className={`grid gap-px bg-line border-t lg:border-t-0 lg:border-l border-line ${wide ? 'grid-cols-2 lg:grid-rows-[auto_1fr]' : 'grid-cols-1 lg:auto-rows-fr'}`}>
             {figures.map((f, idx) => (
               <figure key={f.src}
-                className={`relative bg-white ${wide && idx === 0 ? 'col-span-2 aspect-[16/9]' : wide ? 'aspect-square lg:aspect-auto lg:min-h-[260px]' : 'aspect-[16/10]'}`}>
+                className={`relative bg-white ${wide && idx === 0 ? 'col-span-2 aspect-[16/9]' : wide ? 'aspect-square lg:aspect-auto lg:min-h-[260px]' : 'aspect-[16/10] lg:aspect-auto lg:min-h-[240px]'}`}>
                 <Image src={f.src} alt={f.alt} fill
                   sizes="(max-width: 1024px) 100vw, 600px"
                   className={f.contain ? 'object-contain p-4' : 'object-cover'} />

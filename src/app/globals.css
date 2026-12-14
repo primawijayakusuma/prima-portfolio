@@ -57,6 +57,10 @@
   --sel: rgba(26, 99, 224, 0.18);
   --scroll-track: #e2e7ef;
   --scroll-thumb: #c3cad6;
+  /* Chart series (validated pair: lightness, chroma, CVD and contrast on the surface) */
+  --chart-a: #0d8fa5;
+  --chart-b: #1a63e0;
+  --chart-muted: #b9c2cf;
 }
 
 html[data-theme="dark"] {
@@ -93,6 +97,9 @@ html[data-theme="dark"] {
   --sel: rgba(106, 165, 255, 0.30);
   --scroll-track: #0b111d;
   --scroll-thumb: #2a3550;
+  --chart-a: #22b0c4;
+  --chart-b: #4f7ff0;
+  --chart-muted: #3a475e;
 }
 
 html {
