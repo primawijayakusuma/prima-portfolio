@@ -477,9 +477,10 @@ type Product = {
 
 function Work() {
   const novelty = [
-    ['Decisions on the device', 'A Sugeno fuzzy controller runs irrigation decisions locally on the ESP32, so watering keeps working without relying on the cloud.'],
-    ['Four parameters in one modular unit', 'Soil moisture, soil pH, air temperature, and humidity are sensed together and drive one control loop.'],
-    ['Open and reproducible', 'Modular hardware, a printable enclosure, and documented design resources, peer-reviewed in HardwareX.'],
+    ['Fully local multi-sensor fuzzy control', 'All sensing and closed-loop irrigation run on a single ESP32, using soil moisture, pH, temperature, and humidity with a Sugeno-type fuzzy policy. No cloud is needed to decide when to water.'],
+    ['Easy to deploy in the field', 'A printable enclosure, integrated pump driver, and labelled connectors let non-experts assemble, calibrate, and service the unit quickly.'],
+    ['Complete, reproducible design files', 'Firmware, 3D enclosure, wiring, parts list, and figures are openly published on Zenodo under CC BY 4.0.'],
+    ['Tested result', 'Soil moisture was held within a 60–80% band in tests.'],
   ];
 
   const economicStats = [
@@ -488,8 +489,10 @@ function Work() {
   ];
 
   const economics = [
+    'An open-source, low-cost alternative to irrigation systems that are often proprietary, expensive, and hard to adapt.',
+    'Built from widely available off-the-shelf parts, with the full parts list published.',
+    'Aimed at making precision irrigation accessible to resource-constrained growers.',
     'About USD 5,000 in total funding, including support from the Government of Indonesia.',
-    'Built from affordable, off-the-shelf components to lower the cost of precision irrigation.',
     'Special Award for Incubation at WINTEX 2023 and an Incubator Opportunity Award from the INOTEK Foundation.',
     'IP: computer program EC002023127215 and scientific work EC00202371089.',
   ];
@@ -546,6 +549,7 @@ function Work() {
       bullets: ['Body temperature sensing', 'Heart rate and SpO₂ sensing', 'Wrist-worn enclosure · 58 × 44.7 × 22 mm', 'Companion mobile app'],
       tags: ['Wearable Health', 'Health Census', 'IoT', 'SDG 3', 'SDG 9'],
       recognition: '3rd Best — The Most Outstanding Student, LLDIKTI Region III 2024',
+      link: { label: 'Read the SEHATIN feature on lecturer.id', href: 'https://lecturer.id/prima-wijaya-kusuma-sehatin-smart-electronic-devices-for-health-monitoring-and-anticipations-with-iot-technology' },
       figures: [
         { src: '/img/sehatin-wearable.png', alt: 'SEHATIN wearable device worn on the wrist', cap: 'Wearable device', contain: true },
         { src: '/img/sehatin-exploded.png', alt: 'SEHATIN exploded view: lid, temperature sensor, heart-rate and oxygen-saturation sensor, battery, PCB, and strap', cap: 'Exploded view', contain: true },
@@ -648,6 +652,12 @@ function Work() {
                     </li>
                   ))}
                 </ul>
+                <a href="https://zenodo.org/records/17500963" target="_blank" rel="noopener noreferrer"
+                  className="group mt-7 inline-flex items-center gap-2 bg-bright text-void text-sm font-semibold px-5 py-2.5 rounded-full hover:opacity-90 transition-opacity">
+                  Open design files &amp; data on Zenodo
+                  <span className="group-hover:translate-x-0.5 transition-transform"><ArrowUpRight /></span>
+                </a>
+                <p className="font-mono text-[10.5px] text-faint mt-3">DOI 10.5281/zenodo.17500963 · CC BY 4.0</p>
               </div>
               <div className="neu rounded-2xl p-7 md:p-8">
                 <Eyebrow>Economics &amp; Commercialisation</Eyebrow>
@@ -686,6 +696,21 @@ function Work() {
                     </li>
                   ))}
                 </ul>
+                <div className="mt-7 pt-6 border-t border-line">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint mb-3">In the press</div>
+                  <div className="flex flex-wrap gap-2.5">
+                    {[
+                      { label: 'Suara Merdeka Jakarta', href: 'https://jakarta.suaramerdeka.com/pendidikan/13412783059/mahasiswa-teknik-universitas-mercu-buana-raih-penghargaan-emas-dalam-kompetisi-internasional-di-malaysia' },
+                      { label: 'Warta Kota · Tribunnews', href: 'https://wartakota.tribunnews.com/2024/05/28/mahasiswa-teknik-universitas-mercu-buana-raih-penghargaan-emas-kompetisi-internasional-di-malaysia' },
+                    ].map(l => (
+                      <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer"
+                        className="group inline-flex items-center gap-1.5 text-[12.5px] font-medium text-bright border border-line rounded-full px-3.5 py-1.5 hover:border-accent/50 hover:text-accent transition-colors">
+                        {l.label}
+                        <span className="group-hover:translate-x-0.5 transition-transform"><ArrowUpRight cls="w-3 h-3" /></span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
