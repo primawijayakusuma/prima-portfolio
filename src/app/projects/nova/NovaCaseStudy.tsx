@@ -379,14 +379,14 @@ export default function NovaCaseStudy() {
           <div className="relative max-w-[1100px] mx-auto px-6 pt-16 pb-16 md:pt-24 md:pb-20">
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <Eyebrow>Research &amp; Innovation Case Study</Eyebrow>
-              <span className="text-[11px] font-medium text-dim border-l border-line pl-3">Founder &amp; Hardware Developer · Third author</span>
+              <span className="text-[11px] font-medium text-dim border-l border-line pl-3">Hardware Developer &amp; Research Contributor · Third author</span>
             </div>
             <h1 className="font-display text-[3rem] md:text-[4.6rem] font-bold leading-[0.95] tracking-[-0.04em] text-bright">NOVA</h1>
             <p className="font-display text-[1.35rem] md:text-[1.8rem] font-semibold leading-[1.2] tracking-[-0.02em] text-bright/90 mt-4">
               Intelligent Multimodal Wearable Sensing
             </p>
             <p className="text-[1rem] md:text-[1.08rem] leading-[1.7] text-body max-w-2xl mt-6">
-              A research-driven wearable healthcare initiative exploring physiological sensing, human motion and deep learning for remote health and safety monitoring.
+              A MEDIVUE research and product initiative exploring physiological sensing, human motion and deep learning for remote health and safety monitoring.
             </p>
             <p className="font-mono text-[11px] md:text-xs tracking-wide text-dim mt-6">
               Wearable Sensing · Multimodal Data · Deep Learning · Subject-Independent Evaluation · Digital Health
@@ -405,7 +405,7 @@ export default function NovaCaseStudy() {
         <Section id="overview" num="01" eyebrow="Project overview" title="From a vest-based concept to a flexible sensing architecture"
           intro={<>
             <p>NOVA began as a vest-based wearable concept: a vest module carrying the motion-sensing electronics and a smartwatch module measuring heart rate, SpO₂ and temperature, connected over Bluetooth LE to a smartphone gateway and a monitoring app.</p>
-            <p>NOVA is now evolving towards a more flexible architecture that integrates existing sensing technologies with complementary sensors and intelligent data processing, as a future wearable technology direction within MEDIVUE.</p>
+            <p>NOVA is now evolving towards a more flexible architecture that integrates existing sensing technologies with complementary sensors and intelligent data processing, as one of MEDIVUE&rsquo;s two product initiatives alongside ResQ.</p>
           </>}>
           <div className="grid lg:grid-cols-2 gap-6">
             <Figure src="/img/nova-architecture.jpg" ratio="16/9" label="Historical concept"
@@ -750,7 +750,7 @@ export default function NovaCaseStudy() {
 
         {/* 10 traction */}
         <Section id="traction" num="10" eyebrow="Research & innovation traction" title="Scientific and engineering traction, carried into MEDIVUE"
-          intro={<p>NOVA is previous scientific and engineering traction, and a future wearable innovation direction within MEDIVUE, the healthcare technology venture I co-founded as CTO.</p>}>
+          intro={<p>NOVA is a research and product initiative within MEDIVUE, the pre-seed healthcare technology startup I co-founded and where I lead hardware and product development. This page covers its scientific and engineering traction so far.</p>}>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {[
               { src: '/img/nova-architecture.jpg', r: '16/9', t: 'Original wearable research concept', d: 'Vest and smartwatch concept with BLE gateway', cover: false },

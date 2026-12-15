@@ -393,7 +393,7 @@ function Experience() {
       body: [
         'SEHATIN — Science and Engineering for Health Innovation Network — is a science, engineering, and technology platform focused on healthcare innovation, biomedical systems, medical engineering, and artificial intelligence.',
         'Originally developed as a knowledge-sharing platform, SEHATIN is evolving toward an innovation ecosystem connecting research, engineering, and entrepreneurship. Its mission is to help translate scientific knowledge and engineering ideas into healthcare technologies with practical real-world applications.',
-        'NOVA emerged as its first flagship venture, extending this mission from knowledge dissemination toward technology and venture development.',
+        'Its healthcare focus led to NOVA, which is now a research and product initiative within MEDIVUE.',
       ],
       tags: ['Healthcare Innovation', 'Science Communication', 'Biomedical Engineering', 'Innovation Ecosystem'],
       img: '/img/sehatin-logo-v2.png',
@@ -494,18 +494,19 @@ function Work() {
 
   const rest: Product[] = [
     {
-      name: 'MEDIVUE', role: 'Co-Founder & CTO', kind: 'Healthcare technology · Human-centric innovation',
+      name: 'MEDIVUE', role: 'Co-Founder · Hardware & Product Development', kind: 'Healthcare technology startup · Pre-seed',
       tagline: 'Built for the moments between first contact and definitive care.',
       body: [
-        'MEDIVUE is an early-stage, human-centric healthcare technology venture founded by three co-founders across business, hardware, and software. Its flagship product, ResQ, is a compact, connected multimodal first-assessment device for trained emergency responders, designed so that critical physiological context travels with the patient from the scene to the hospital.',
-        'As Co-Founder & CTO, I lead the hardware and system architecture. ResQ is at the functional prototype stage and is moving towards an integrated product. Technical details are confidential, and this is engineering progress, not clinical validation.',
+        'MEDIVUE is a pre-seed, pre-commercial healthcare technology startup focused on human-centred healthcare product development, founded by three co-founders across business, hardware, and software.',
+        'It has two product initiatives. ResQ is the flagship product development project, focused on multimodal sensing for rapid patient assessment by trained emergency responders. NOVA is a research and product initiative focused on intelligent wearable sensing and remote health monitoring.',
+        'As a co-founder, I lead hardware and product development. ResQ is at the functional prototype stage and is moving towards an integrated product. Technical details are confidential, and this is engineering progress, not clinical validation.',
       ],
       bullets: [
-        'Flagship product: ResQ',
-        'Built for trained emergency responders',
-        'Patient context from scene to hospital',
-        'Works with the MEDIVUE app',
-        'Functional prototype stage',
+        'Pre-seed · pre-commercial',
+        'Three co-founders',
+        'ResQ: rapid patient assessment',
+        'NOVA: wearable sensing and remote monitoring',
+        'ResQ at functional prototype stage',
         'Triage support, not a diagnosis',
       ],
       tags: ['Healthcare Technology', 'Emergency Care', 'Multimodal Sensing', 'Embedded Systems', 'Human-Centric Design'],
@@ -517,8 +518,8 @@ function Work() {
       link: { label: 'Visit MEDIVUE', href: 'https://www.medivue.tech/' },
     },
     {
-      name: 'NOVA', role: 'Founder & Hardware Developer', kind: 'Multimodal wearable sensing · Research traction',
-      tagline: 'Intelligent multimodal wearable sensing, and a future product direction within MEDIVUE.',
+      name: 'NOVA', role: 'Hardware Developer & Research Contributor', kind: 'A MEDIVUE initiative · Wearable sensing research',
+      tagline: 'A MEDIVUE research and product initiative in intelligent wearable sensing and remote health monitoring.',
       body: [
         'NOVA began as a vest-based wearable concept, a vest motion module and a smartwatch measuring heart rate and SpO₂, and is evolving towards a more flexible architecture that combines existing sensing technologies with complementary sensors and intelligent data processing.',
         'Its research foundation, “Multimodal Deep Learning Architecture for Fall Detection using Kinematics and Heart Rate Sensors” (IEEE BCWSP 2026, third author), compares ten deep learning architectures on three public datasets and finds that more sensors or larger models do not consistently improve fall detection.',
@@ -534,7 +535,7 @@ function Work() {
       link: { label: 'Read the NOVA case study', href: '/projects/nova', internal: true },
     },
     {
-      name: 'SEHATIN', role: 'Project Manager', kind: 'Wearable healthcare · Health census · 2024',
+      name: 'SEHATIN', role: 'Innovator & Product Developer', kind: 'Wearable healthcare · Health census · 2024',
       tagline: 'A wrist-worn device designed to make health censuses faster and more accessible.',
       body: [
         'SEHATIN is a 2024 wearable healthcare innovation designed to facilitate health censuses. The wrist-worn device houses a temperature sensor and a heart-rate and oxygen-saturation sensor in a compact enclosure, paired with a companion mobile app.',
@@ -549,7 +550,7 @@ function Work() {
       ],
     },
     {
-      name: 'ReadCharge', kind: 'Solar literacy · Community technology',
+      name: 'ReadCharge', role: 'Inventor & Developer', kind: 'Solar literacy · Community technology',
       tagline: 'A reading spot that powers itself.',
       body: [
         'A combined charging and reading station powered by solar panels, built to encourage reading while making the underlying science and engineering visible to the people using it.',
@@ -582,7 +583,7 @@ function Work() {
             <div className="flex flex-wrap items-center gap-3 mb-6">
               <span className="text-[10px] font-semibold tracking-[0.16em] uppercase text-void bg-accent rounded-full px-2.5 py-1">Flagship</span>
               <Eyebrow>Featured Engineering Case Study</Eyebrow>
-              <span className="text-[11px] font-medium text-dim border-l border-line pl-3">Inventor</span>
+              <span className="text-[11px] font-medium text-dim border-l border-line pl-3">Inventor &amp; Researcher</span>
             </div>
 
             <h3 className="font-display text-[2.4rem] md:text-[3.4rem] font-bold leading-[1] tracking-[-0.035em] text-bright mb-5">
@@ -608,25 +609,28 @@ function Work() {
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <figure className="col-span-2">
+              <div className="space-y-6">
+                <figure>
                   <div className="relative aspect-[16/9] rounded-xl overflow-hidden border border-line bg-white">
-                    <Image src="/img/tg-product.jpg" alt="TerraGrow system: sensing device, application, and specifications"
+                    <Image src="/img/tg-product.jpg" alt="TerraGrow graphical abstract: sensing device, mobile dashboard, connectivity, and irrigation relay"
                       fill sizes="(max-width: 1024px) 100vw, 560px" className="object-contain" />
                   </div>
-                  <figcaption className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">System &amp; Specifications</figcaption>
+                  <figcaption className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">Graphical abstract</figcaption>
                 </figure>
-                {[
-                  { src: '/img/tg-fig-sensing.jpg', alt: 'TerraGrow sensing unit: physical assembly and schematic, from the published paper', cap: 'Sensing Unit — Fig. 3' },
-                  { src: '/img/tg-fig-actuation.jpg', alt: 'TerraGrow actuation unit: physical assembly and schematic, from the published paper', cap: 'Actuation Unit — Fig. 4' },
-                ].map(f => (
-                  <figure key={f.src}>
-                    <div className="relative aspect-[4/5] rounded-xl overflow-hidden border border-line bg-white">
-                      <Image src={f.src} alt={f.alt} fill sizes="(max-width: 1024px) 50vw, 270px" className="object-contain p-2" />
-                    </div>
-                    <figcaption className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">{f.cap}</figcaption>
-                  </figure>
-                ))}
+                <figure>
+                  <div className="relative aspect-[2400/1689] rounded-xl overflow-hidden border border-line bg-white">
+                    <Image src="/img/tg-brochure.jpg" alt="TerraGrow product brochure: product services, about, monitoring dashboard, and contact details"
+                      fill sizes="(max-width: 1024px) 100vw, 560px" className="object-contain" />
+                  </div>
+                  <figcaption className="mt-2.5 flex flex-wrap items-center justify-between gap-3">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">Product brochure</span>
+                    <a href="/TerraGrow-Brochure.pdf" target="_blank" rel="noopener noreferrer"
+                      className="group inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-accent hover:text-accent-deep transition-colors">
+                      Open PDF
+                      <span className="group-hover:translate-x-0.5 transition-transform"><ArrowUpRight cls="w-3 h-3" /></span>
+                    </a>
+                  </figcaption>
+                </figure>
               </div>
             </div>
 
@@ -710,20 +714,6 @@ function Work() {
                   Prototype → Validation → International Recognition → Peer-Reviewed Publication
                 </p>
               </div>
-              <figure className="mt-9">
-                <div className="relative aspect-[2400/1689] rounded-xl overflow-hidden border border-line bg-white">
-                  <Image src="/img/tg-brochure.jpg" alt="TerraGrow product brochure: product services, about, monitoring dashboard, and contact details"
-                    fill sizes="(max-width: 1024px) 100vw, 1100px" className="object-contain" />
-                </div>
-                <figcaption className="mt-3 flex flex-wrap items-center justify-between gap-3">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-faint">Product brochure</span>
-                  <a href="/TerraGrow-Brochure.pdf" target="_blank" rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.1em] text-accent hover:text-accent-deep transition-colors">
-                    Open PDF
-                    <span className="group-hover:translate-x-0.5 transition-transform"><ArrowUpRight cls="w-3 h-3" /></span>
-                  </a>
-                </figcaption>
-              </figure>
             </div>
           </div>
         </div>
