@@ -476,21 +476,22 @@ type Product = {
 };
 
 function Work() {
-  const journey = [
-    ['Problem', 'Water efficiency and accessible precision agriculture'],
-    ['Engineering', 'Multi-sensor IoT hardware + ESP32'],
-    ['Intelligence', 'Sugeno fuzzy inference for irrigation decisions'],
-    ['Prototype', 'Integrated modular physical device'],
-    ['Validation', 'Bench and greenhouse testing'],
-    ['Research', 'Peer-reviewed publication'],
-    ['Recognition', 'International invention awards'],
+  const novelty = [
+    ['Decisions on the device', 'A Sugeno fuzzy controller runs irrigation decisions locally on the ESP32, so watering keeps working without relying on the cloud.'],
+    ['Four parameters in one modular unit', 'Soil moisture, soil pH, air temperature, and humidity are sensed together and drive one control loop.'],
+    ['Open and reproducible', 'Modular hardware, a printable enclosure, and documented design resources, peer-reviewed in HardwareX.'],
   ];
 
-  const highlights = [
-    ['Multi-Sensor Sensing', 'Real-time soil moisture, pH, temperature, and humidity monitoring.'],
-    ['Local Intelligence', 'Sugeno fuzzy control executes irrigation decisions locally on the ESP32.'],
-    ['Connected Monitoring', 'IoT connectivity enables remote supervision while local control stays autonomous.'],
-    ['Reproducible Hardware', 'Modular hardware, printable enclosure, and documented open design resources.'],
+  const economicStats = [
+    ['2 IP', 'filed and registered as copyrights'],
+    ['Grant', 'from Universitas Mercu Buana'],
+  ];
+
+  const economics = [
+    'About USD 5,000 in total funding, including support from the Government of Indonesia.',
+    'Built from affordable, off-the-shelf components to lower the cost of precision irrigation.',
+    'Special Award for Incubation at WINTEX 2023 and an Incubator Opportunity Award from the INOTEK Foundation.',
+    'IP: computer program EC002023127215 and scientific work EC00202371089.',
   ];
 
   const rest: Product[] = [
@@ -635,62 +636,41 @@ function Work() {
               </div>
             </div>
 
-            {/* journey */}
-            <div className="neu rounded-2xl p-7 md:p-8 mb-6">
-              <Eyebrow>Research to product</Eyebrow>
-              <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-7 mt-7">
-                {journey.map(([stage, desc], i) => (
-                  <li key={stage}>
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="font-mono text-[10px] text-accent tabular-nums">{String(i + 1).padStart(2, '0')}</span>
-                      <span className="h-px flex-1 bg-line" />
+            {/* novelty + economics */}
+            <div className="grid lg:grid-cols-2 gap-6 mb-6">
+              <div className="neu rounded-2xl p-7 md:p-8">
+                <Eyebrow>Novelty</Eyebrow>
+                <ul className="mt-6 space-y-5">
+                  {novelty.map(([t, d]) => (
+                    <li key={t}>
+                      <h4 className="font-display text-sm font-bold text-bright mb-1.5">{t}</h4>
+                      <p className="text-[12.5px] leading-relaxed text-body">{d}</p>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div className="neu rounded-2xl p-7 md:p-8">
+                <Eyebrow>Economics &amp; Commercialisation</Eyebrow>
+                <div className="grid grid-cols-2 gap-3 mt-6">
+                  {economicStats.map(([v, l]) => (
+                    <div key={l} className="neu-inset rounded-xl px-4 py-4">
+                      <div className="font-display text-[1.35rem] font-bold leading-none text-bright">{v}</div>
+                      <div className="text-[11.5px] leading-snug text-dim mt-2">{l}</div>
                     </div>
-                    <div className="font-display text-sm font-bold text-bright mb-1.5">{stage}</div>
-                    <p className="text-[12.5px] leading-relaxed text-dim">{desc}</p>
-                  </li>
-                ))}
-              </ol>
-            </div>
-
-            {/* highlights */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-              {highlights.map(([t, d]) => (
-                <div key={t} className="card plain rounded-xl p-6">
-                  <h4 className="font-display text-sm font-bold text-bright mb-2.5">{t}</h4>
-                  <p className="text-[12.5px] leading-relaxed text-body">{d}</p>
+                  ))}
                 </div>
-              ))}
-            </div>
-
-            {/* publication */}
-            <div className="rounded-2xl border border-accent/30 bg-accent/[0.06] p-7 md:p-9 mb-6">
-              <div>
-                <div className="min-w-0">
-                  <Eyebrow>Published Research</Eyebrow>
-                  <h4 className="font-display text-lg md:text-[1.35rem] font-bold leading-snug text-bright mt-4 mb-4">
-                    TerraGrow: Integrated platform for real time plant monitoring and automated watering system with IoT and fuzzy Sugeno Algorithm
-                  </h4>
-                  <p className="text-[0.9rem] text-body mb-1.5">Prima Wijayakusuma · Galang Persada Nurani Hakim · Bin Li</p>
-                  <p className="font-mono text-[11.5px] text-dim mb-5">HardwareX · Elsevier · Volume 24 · e00724 · 2025</p>
-                  <div className="flex flex-wrap gap-2 mb-6">
-                    {['First Author', 'Elsevier', 'HardwareX', 'Open Access', 'Open-Source Hardware'].map(b => (
-                      <span key={b} className="text-[10px] font-semibold uppercase tracking-[0.1em] text-accent border border-accent/30 bg-accent/10 rounded px-2 py-1">{b}</span>
-                    ))}
-                  </div>
-                  <div className="flex flex-wrap items-center gap-5">
-                    <a href="https://www.sciencedirect.com/science/article/pii/S2468067225001026"
-                      target="_blank" rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-2 bg-bright text-void font-semibold text-sm px-5 py-3 rounded-full hover:opacity-90 transition-colors">
-                      Read the Paper
-                      <span className="group-hover:translate-x-0.5 transition-transform"><ArrowUpRight /></span>
-                    </a>
-                    <span className="font-mono text-[11px] text-faint">DOI: 10.1016/j.ohx.2025.e00724</span>
-                  </div>
-                </div>
+                <ul className="mt-6 space-y-2.5">
+                  {economics.map(e => (
+                    <li key={e} className="flex items-start gap-3 text-[12.5px] text-body leading-relaxed">
+                      <span className="mt-1.5 h-1.5 w-1.5 rounded-full bg-accent flex-shrink-0" />
+                      {e}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
 
-            {/* poster + recognition */}
+            {/* recognition */}
             <div className="neu rounded-2xl p-7 md:p-9">
               <div>
                 <Eyebrow>International Recognition</Eyebrow>
@@ -706,14 +686,6 @@ function Work() {
                     </li>
                   ))}
                 </ul>
-                <div className="flex flex-wrap gap-2 mt-6">
-                  {['Intellectual Rights No : EC00202371089', 'EC002023127215'].map(m => (
-                    <span key={m} className="font-mono text-[10.5px] text-body border border-line rounded-full px-3 py-1.5">{m}</span>
-                  ))}
-                </div>
-                <p className="font-mono text-[11px] text-faint mt-6">
-                  Prototype → Validation → International Recognition → Peer-Reviewed Publication
-                </p>
               </div>
             </div>
           </div>
