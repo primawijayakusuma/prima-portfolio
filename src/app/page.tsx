@@ -511,7 +511,7 @@ function Work() {
       ],
       tags: ['Healthcare Technology', 'Emergency Care', 'Multimodal Sensing', 'Embedded Systems', 'Human-Centric Design'],
       figures: [
-        { src: '/img/mv-founders.jpg', alt: 'MEDIVUE co-founders: Elina Sakina Haider, Prima Wijayakusuma and Angeline Mary Marchella, all of Beijing Institute of Technology', cap: 'Co-founders · MEDIVUE' },
+        { src: '/img/mv-site-hero.jpg', alt: 'MEDIVUE website: connected rapid emergency assessment, with the ResQ device on a phone and the live assessment app, MEDIVUE watermark', cap: 'MEDIVUE · connected rapid emergency assessment' },
         { src: '/img/mv-resq-phone.jpg', alt: 'ResQ module attached to the back of a smartphone, product render with MEDIVUE watermark', cap: 'ResQ on phone · product render' },
         { src: '/img/mv-resq-exploded.jpg', alt: 'ResQ exploded view, CAD render', cap: 'Exploded view · CAD render' },
       ],
@@ -907,9 +907,6 @@ function Research() {
     },
   ];
 
-  const recent = pubs.slice(0, 3);
-  const earlier = pubs.slice(3);
-
   const renderPubs = (list: typeof pubs, className: string) => (
     <div className={className}>
       {list.map((p, i) => (
@@ -945,9 +942,6 @@ function Research() {
           sub="Peer-reviewed work across sensing, electronics, wireless systems, intelligent systems, and engineering applications."
         />
 
-        {/* Most recent publications */}
-        {renderPubs(recent, 'space-y-3 mb-5')}
-
         {/* Featured publication */}
         <Reveal className="mb-5">
           <a href={featured.href} target="_blank" rel="noopener noreferrer"
@@ -971,8 +965,8 @@ function Research() {
           </a>
         </Reveal>
 
-        {/* Earlier publications */}
-        {renderPubs(earlier, 'space-y-3 mb-16')}
+        {/* All other publications */}
+        {renderPubs(pubs, 'space-y-3 mb-16')}
 
         {/* Research activity */}
         <Reveal>
