@@ -460,12 +460,13 @@ function Experience() {
 type Product = {
   name: string;
   role?: string;
+  badges?: string[];
   kind: string;
   tagline: string;
   body: string[];
   bullets?: string[];
   tags?: string[];
-  figures?: { src: string; alt: string; cap: string; contain?: boolean }[];
+  figures?: { src: string; alt: string; cap: string; contain?: boolean; ratio?: string }[];
   stackFigures?: boolean;
   meta?: string[];
   note?: string;
@@ -495,6 +496,7 @@ function Work() {
   const rest: Product[] = [
     {
       name: 'MEDIVUE', role: 'Co-Founder · Hardware & Product Development', kind: 'Healthcare technology startup · Pre-seed',
+      badges: ['Featured', 'Pre-seed', 'Open to investment'],
       tagline: 'Built for the moments between first contact and definitive care.',
       body: [
         'MEDIVUE is a pre-seed, pre-commercial healthcare technology startup focused on human-centred healthcare product development, founded by three co-founders across business, hardware, and software.',
@@ -511,9 +513,8 @@ function Work() {
       ],
       tags: ['Healthcare Technology', 'Emergency Care', 'Multimodal Sensing', 'Embedded Systems', 'Human-Centric Design'],
       figures: [
-        { src: '/img/mv-site-hero.jpg', alt: 'MEDIVUE website: connected rapid emergency assessment, with the ResQ device on a phone and the live assessment app, MEDIVUE watermark', cap: 'MEDIVUE · connected rapid emergency assessment' },
-        { src: '/img/mv-resq-phone.jpg', alt: 'ResQ module attached to the back of a smartphone, product render with MEDIVUE watermark', cap: 'ResQ on phone · product render' },
-        { src: '/img/mv-resq-exploded.jpg', alt: 'ResQ exploded view, CAD render', cap: 'Exploded view · CAD render' },
+        { src: '/img/mv-site-hero.jpg', alt: 'MEDIVUE website: connected rapid emergency assessment, with the ResQ device on a phone and the live assessment app, MEDIVUE watermark', cap: 'MEDIVUE · connected rapid emergency assessment', ratio: '1422 / 800' },
+        { src: '/img/mv-roadmap.jpg', alt: 'MEDIVUE product development roadmap: ResQ V1.1 proof of concept done, integrated MVP next, then EVT, DVT, PVT and NPI planned, with key engineering challenges; MEDIVUE watermark', cap: 'Product development roadmap', ratio: '1467 / 758' },
       ],
       link: { label: 'Visit MEDIVUE', href: 'https://www.medivue.tech/' },
     },
@@ -730,12 +731,20 @@ function Work() {
 function ProductCard({ product: p, delay }: { product: Product; delay: number }) {
   const figures = p.figures ?? [];
   const wide = !p.stackFigures && figures.length >= 3;
+  const natural = figures.length > 0 && figures.every(f => f.ratio);
   return (
     <Reveal delay={delay}>
       <article id={p.name.toLowerCase()} className="card plain rounded-2xl overflow-hidden scroll-mt-20">
         <div className={`grid ${figures.length ? 'lg:grid-cols-[1fr_1fr]' : ''}`}>
           {/* text */}
           <div className={`p-7 md:p-9 ${figures.length ? '' : 'max-w-3xl'}`}>
+            {p.badges && (
+              <div className="flex flex-wrap items-center gap-2 mb-4">
+                {p.badges.map(b => (
+                  <span key={b} className="text-[10px] font-semibold uppercase tracking-[0.1em] text-accent border border-accent/30 bg-accent/[0.06] rounded px-2 py-0.5">{b}</span>
+                ))}
+              </div>
+            )}
             <div className="flex flex-wrap items-center gap-3 mb-3">
               <h3 className="font-display text-2xl font-bold text-bright tracking-[-0.02em]">{p.name}</h3>
               {p.role && <span className="text-[11px] font-medium text-dim border-l border-line pl-3">{p.role}</span>}
@@ -803,7 +812,19 @@ function ProductCard({ product: p, delay }: { product: Product; delay: number })
           </div>
 
           {/* figures */}
-          {figures.length > 0 && (
+          {figures.length > 0 && natural && (
+          <div className="flex flex-col justify-center gap-6 p-6 md:p-7 border-t lg:border-t-0 lg:border-l border-line">
+            {figures.map(f => (
+              <figure key={f.src}>
+                <div className="relative rounded-xl overflow-hidden border border-line bg-white" style={{ aspectRatio: f.ratio }}>
+                  <Image src={f.src} alt={f.alt} fill sizes="(max-width: 1024px) 100vw, 560px" className="object-cover" />
+                </div>
+                <figcaption className="mt-2.5 font-mono text-[10px] uppercase tracking-[0.12em] text-faint">{f.cap}</figcaption>
+              </figure>
+            ))}
+          </div>
+          )}
+          {figures.length > 0 && !natural && (
           <div className={`grid gap-px bg-line border-t lg:border-t-0 lg:border-l border-line ${wide ? 'grid-cols-2 lg:grid-rows-[auto_1fr]' : 'grid-cols-1 lg:auto-rows-fr'}`}>
             {figures.map((f, idx) => (
               <figure key={f.src}
